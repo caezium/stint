@@ -2,6 +2,27 @@
 
 Racing telemetry analysis for AiM `.xrk` / `.xrz` log files. Upload a session, browse laps, compare overlays, dig into corners and channels, and let an AI coach surface what changed.
 
+![Stint analysis workspace with speed and RPM overlays for two laps, corner bands, and a GPS track map](docs/assets/analysis.png)
+
+Compare lap traces by distance, inspect channels, and follow the GPS track map. All screenshots use synthetic demo data.
+
+<details>
+<summary>More screenshots: sessions and lap comparison</summary>
+
+### Session browser
+
+Browse sessions with driver and vehicle filters, tags, weather, and best-lap times.
+
+![Stint session browser showing six demo sessions with filters, weather, lap counts, and best-lap times](docs/assets/sessions.png)
+
+### Lap comparison
+
+Compare laps across sessions with a distance-based time delta, split times, and corner-by-corner timing.
+
+![Stint lap comparison showing the time delta over distance, split times, and a per-corner comparison table](docs/assets/compare.png)
+
+</details>
+
 - **`backend/`** — FastAPI service. Parses uploads with `libxrk`, stores metadata in SQLite, caches channel data as Arrow IPC, and runs anomaly / debrief / coaching pipelines.
 - **`frontend/`** — Next.js app. Sessions browser, lap analysis workspace, compare page, track maps, reports, chat.
 - **`data/`** — persisted SQLite database, original uploads, and per-session Arrow cache.
